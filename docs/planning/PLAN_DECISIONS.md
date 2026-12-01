@@ -59,10 +59,10 @@ Implications:
 
 - v1 config should stay intentionally small and explicit.
 - The config surface should primarily handle:
-	- including routes or scenarios Spotter missed
-	- excluding noisy routes or scenarios
-	- declaring app-specific states or fixtures Spotter cannot infer
-	- overriding confidence or provenance classification where needed
+  - including routes or scenarios Spotter missed
+  - excluding noisy routes or scenarios
+  - declaring app-specific states or fixtures Spotter cannot infer
+  - overriding confidence or provenance classification where needed
 - Avoid a large DSL in v1. Prefer a small, reviewable schema over a powerful but open-ended authoring system.
 - v1 recovery priority when Spotter is wrong: faster correction first, then better explanation, then better auto-detection.
 - Override UX should support both hand-editable config and interactive CLI fixup, with the config file as the primary durable source of truth and the CLI acting as a convenience layer that writes normal config changes.
@@ -75,34 +75,31 @@ Implications:
 - "No impacted scenarios found" should be treated as a valid outcome.
 - False positives are more damaging than missing a few edge scenarios in v1.
 - Provisional merge-gating bar:
-	- Changed runs should usually touch a meaningfully smaller subset than the full scenario set.
-	- Every selected scenario should expose clear provenance in the report.
-	- Baseline churn and speculative inference noise should be low enough that teams do not habitually rerun, mute, or bypass the result.
+  - Changed runs should usually touch a meaningfully smaller subset than the full scenario set.
+  - Every selected scenario should expose clear provenance in the report.
+  - Baseline churn and speculative inference noise should be low enough that teams do not habitually rerun, mute, or bypass the result.
 - Low-confidence changed cases should be excluded from the trusted set by default and shown separately rather than blended into merge-gating output.
 
-	## Empty Results Policy
+## Empty Results Policy
 
-	- Finding nothing should be treated as a first-class explained outcome, not a silent failure and not a trigger to invent coverage.
-	- Empty results should clearly state:
-		- what Spotter searched
-		- what was not found
-		- likely reasons or limitations
-		- the fastest correction path for the user
-	- Honest emptiness is preferable to speculative over-expansion.
+- Finding nothing should be treated as a first-class explained outcome, not a silent failure and not a trigger to invent coverage.
+- Empty results should clearly state:
+  - what Spotter searched
+  - what was not found
+  - likely reasons or limitations
+  - the fastest correction path for the user
+- Honest emptiness is preferable to speculative over-expansion.
 
 ## Success Metric
 
 - Core metric: trusted PR decisions influenced by Spotter.
 - Useful proxy: the number of PRs where Spotter output was actually reviewed and materially affected confidence or action without being treated as noise.
 
-## Planning Guardrails
-
-
 ## Stable v1 Contracts
 
-	1. scenario manifest shape
-	2. provenance and confidence model
-	3. config override contract
+1. scenario manifest shape
+2. provenance and confidence model
+3. config override contract
 
 ## Review Artifacts
 
@@ -119,24 +116,24 @@ Implications:
 - Default reports should optimize for speed to comprehension first, with auditability close behind.
 - Completeness should never be allowed to bury the answer.
 - The default report should answer in this order:
-	1. what Spotter checked
-	2. why those scenarios were selected
-	3. what regressed or stayed clean
-	4. what was skipped or uncertain
-	5. how the user can correct it
+   1. what Spotter checked
+   2. why those scenarios were selected
+   3. what regressed or stayed clean
+   4. what was skipped or uncertain
+   5. how the user can correct it
 - Low-confidence items should use honest bounded labels such as `Possible Additional Impact` or `Needs Review`, not labels that imply the same trust level as the core detected set.
 - Scenarios that cannot explain themselves clearly enough should be downgraded out of the trusted set until they satisfy the minimum explanation bar.
 
 ## Manifest Summary Default Row
 
 - Each scenario row in the manifest summary should show the minimum decision set:
-	1. route or screen identity
-	2. scenario or state name
-	3. why it was included
-	4. confidence level
-	5. source or provenance
-	6. execution scope summary
-	7. correction hint if relevant
+   1. route or screen identity
+   2. scenario or state name
+   3. why it was included
+   4. confidence level
+   5. source or provenance
+   6. execution scope summary
+   7. correction hint if relevant
 - The scenario row should be designed as a PR decision object, not a debug record.
 
 ## Scenario Naming Rule
@@ -162,11 +159,11 @@ Implications:
 
 - The default correction loop should feel like a 2-minute fix, not a research project.
 - A good correction loop should provide:
-	1. an obvious reason a scenario was included
-	2. a clear correction hint or config target
-	3. one small config edit or CLI-assisted change
-	4. a deterministic re-run
-	5. visibly improved manifest output
+   1. an obvious reason a scenario was included
+   2. a clear correction hint or config target
+   3. one small config edit or CLI-assisted change
+   4. a deterministic re-run
+   5. visibly improved manifest output
 
 ## Override Provenance Rule
 
@@ -179,9 +176,9 @@ Implications:
 - v1 should start narrow by default and let users expand deliberately.
 - Default output should avoid scenario explosion across viewports, locales, and states.
 - Recommended defaults:
-	- one primary viewport
-	- one primary locale
-	- only the strongest deterministic state scenarios
+  - one primary viewport
+  - one primary locale
+  - only the strongest deterministic state scenarios
 - Extra viewports, locales, and state expansions should be explicit opt-ins.
 - Reports should explain what was not expanded and how users can enable broader coverage.
 
@@ -196,9 +193,9 @@ Implications:
 
 - Spotter should be willing to say no in order to protect trust.
 - It should refuse false confidence in three places:
-	1. unsupported frameworks should not pretend to be supported
-	2. weak signals should not pretend to be trusted detections
-	3. expensive expansions should stay opt-in
+   1. unsupported frameworks should not pretend to be supported
+   2. weak signals should not pretend to be trusted detections
+   3. expensive expansions should stay opt-in
 - Unsupported cases should point users to the fastest correction or config path instead of papering over the limitation.
 
 ## Scope Pressure Rule
@@ -210,39 +207,36 @@ Implications:
 ## Product Promise
 
 - Front-page promise:
-	- Spotter helps frontend teams trust UI changes by generating reviewable scenario manifests and focused visual checks from real app structure, with clear explanations and fast correction when inference is incomplete.
+  - Spotter helps frontend teams trust UI changes by generating reviewable scenario manifests and focused visual checks from real app structure, with clear explanations and fast correction when inference is incomplete.
 
 ## Failure Mode To Eliminate First
 
 - Highest-priority failure mode to eliminate:
-	- Spotter produces output that looks authoritative but leaves the user unclear about why something was selected, skipped, or missing.
+  - Spotter produces output that looks authoritative but leaves the user unclear about why something was selected, skipped, or missing.
 - This means v1 should aggressively prevent:
-	- silent skips
-	- unexplained empty results
-	- selected scenarios without provenance
-	- low-confidence results blended into trusted output
-	- unclear correction paths
+  - silent skips
+  - unexplained empty results
+  - selected scenarios without provenance
+  - low-confidence results blended into trusted output
+  - unclear correction paths
 
 ## Next Concrete Roadmap Slice
 
 - The next real roadmap slice should be a vertical slice centered on `changed` manifest trust, not a broad platform slice.
 - That slice should prove one trustworthy loop from changed files to human-readable intent to executable checks.
 - Internal delivery order for the slice:
-	1. manifest summary UX
-	2. impact selection
-	3. correction workflow immediately after
+   1. manifest summary UX
+   2. impact selection
+   3. correction workflow immediately after
 - First hard acceptance test for the slice:
-	- a changed-file scenario where Spotter selects a smaller trusted set, explains every trusted selection, separates uncertainty, and gives a cheap correction path when it misses one obvious case
+  - a changed-file scenario where Spotter selects a smaller trusted set, explains every trusted selection, separates uncertainty, and gives a cheap correction path when it misses one obvious case
 - Success conditions for the slice:
-	1. `changed` selects a meaningfully smaller scenario set than full runs
-	2. the manifest summary shows provenance for every selected scenario
-	3. low-confidence and skipped items are separated and explained
-	4. empty results are explicit and corrective
-	5. users can fix obvious misses with small config edits
-	6. generated tests are validated against the manifest and drift is detectable
-
-## Near-Term Roadmap Direction
-
+   1. `changed` selects a meaningfully smaller scenario set than full runs
+   2. the manifest summary shows provenance for every selected scenario
+   3. low-confidence and skipped items are separated and explained
+   4. empty results are explicit and corrective
+   5. users can fix obvious misses with small config edits
+   6. generated tests are validated against the manifest and drift is detectable
 
 ## Open Questions
 
