@@ -91,7 +91,7 @@ exactly when you need the baseline to still mean something.
 ## Where it stands
 
 Published on npm as [`@dcacheson/spotter`](https://www.npmjs.com/package/@dcacheson/spotter).
-TypeScript, 27 test files, CI on Node 20 and 22 across Ubuntu and Windows. The bundled
+TypeScript, 27 test files, CI on Node 22 and 24 across Ubuntu and Windows. The bundled
 `examples/fixture-next-ux` app is the working proof: eleven scenarios derived from routes and
 component ASTs alone, no configuration and no model involved, five of which are states you cannot
 reach by typing a URL.
