@@ -13,13 +13,16 @@ npm run release:check     # typecheck, test, build, pack --dry-run
 To cut a release:
 
 1. Bump `version` in `package.json` and move the `CHANGELOG.md` entry from Unreleased to that
-   version
-2. `npm run release:check`
-3. `npm login`, then `npm publish --access public`
-4. `git tag vX.Y.Z && git push origin vX.Y.Z`, then create the GitHub release from that tag with
-   the changelog entry as its notes
-5. `npm view @dcacheson/spotter version` and `npx @dcacheson/spotter@latest --help` to verify the
-   published artifact
+   version, then merge to `main`
+2. Create a GitHub release with tag `vX.Y.Z` on `main`, using the changelog entry as its notes
 
-Publish to npm before creating the GitHub release. v0.2.1 was tagged and released on GitHub but
-never published, so for three months npm served a build that was missing its fixes.
+Publishing the release runs [`.github/workflows/publish.yml`](../.github/workflows/publish.yml).
+It checks that the tag matches `package.json`, runs `release:check`, and publishes to npm through
+npm trusted publishing, so no npm token or one-time password is involved. Check the result with
+`npm view @dcacheson/spotter version`.
+
+The release is the publish step on purpose. v0.2.1 was tagged and released on GitHub but never
+published by hand, so for three months npm served a build that was missing its fixes.
+
+One-time setup on npmjs.com: in the package's Settings, under Trusted Publisher, choose GitHub
+Actions with owner `dacheson`, repository `spotter` and workflow `publish.yml`.
