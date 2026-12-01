@@ -74,14 +74,23 @@ it.
 
 ## What I would change
 
-The README grew by accretion. Each capability got a paragraph as it landed, and the result now
-reads like a changelog rather than a pitch — it tells you everything Spotter does before it has
-convinced you why you would want any of it.
+The LLM layer sits beside the AST pass, not behind it, and that is the real design flaw. Model
+and IDE suggestions are checked against a schema and then deduplicated against the deterministic
+set by id and by route plus name (`mergeScenarioDefinitions` in `src/llm/validation.ts`). Nothing
+asks whether the suggested route exists in the manifest or whether any component actually has the
+state being proposed. Dedup is the symptom. If every suggestion had to be proven reachable by the
+static analysis before it was accepted, a duplicate could never get far enough to need removing,
+and the model would be limited to naming states the code already shows. That is the role the rest
+of the design claims for it.
 
-Framework breadth was also the wrong instinct. Five route adapters is a nice bullet list, but the
-depth of the trust loop is what would make a team keep this switched on after week one, and every
-adapter is surface area that has to keep working. The stated rule now is that breadth gets cut
-first under scope pressure. I would have written that rule earlier.
+Diffs are not weighted, and that is the critique that gets worse with scale. A scenario's priority
+is a static label decided at generation time from route and tag patterns
+(`src/scenarios/priority.ts`). The report then counts diffs into those buckets
+(`src/reports/summary.ts`). A one-pixel anti-aliasing shift and a missing checkout button are both
+one "high priority diff". On the fixture that is fine. On a codebase large enough to need this
+tool, the trusted set gets bigger, every diff in it reads the same, and signal-to-noise degrades
+at exactly the point where the tool should be earning its keep. Ranking by what moved and how
+much, not only by where, is the next piece of work I would do.
 
 The scenario naming rule — name the user-visible state (`empty-cart`, `validation-error`,
 `logged-out`), never the implementation mechanism — is the small decision I am most confident

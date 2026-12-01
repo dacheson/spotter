@@ -133,49 +133,17 @@ triggering a full-suite rerun. See [ARCHITECTURE.md](ARCHITECTURE.md) for the la
 
 ## Framework support
 
-Route discovery is strongest where routes are declared or file-based:
+Route adapters cover Next.js (app and pages router, at the root or under `src/`), Remix, Nuxt,
+React Router and Vue Router. Where none applies, `scan` says so rather than inventing routes.
 
-- Next.js app router and pages router, at the project root or under `src/`
-- Remix flat-file routes
-- Nuxt pages routes
-- React Router route config and `<Route path=...>` declarations
-- Vue Router route config
+## Configuration and output
 
-Component scanning covers TS, TSX, JS, JSX and Vue single-file components regardless of framework.
-
-When routes cannot be inferred deterministically, `scan` and `generate` say so explicitly and
-record the framework they detected. Spotter does not invent route coverage to fill the gap — an
-LLM fallback exists but is opt-in.
-
-## What it writes
-
-Everything lands under `.spotter/` so it can be reviewed in git:
-
-```
-.spotter/tests/        generated Playwright specs
-.spotter/baselines/    screenshot baselines
-.spotter/artifacts/    route manifest, signals, heuristics, scenarios,
-                       scenario plan, run metadata, visual-report.md
-```
-
-The scenario manifest is the primary review artifact — route identity, scenario name, why it was
-included, confidence, provenance and correction hint. Generated tests are derived machinery, and
-are treated as stale when they drift from it.
-
-## Configuration
-
-`spotter init` writes a working config; with no config at all, built-in defaults apply. The full
-reference — servers, scenario overrides, LLM fallback — is in
-**[docs/configuration.md](docs/configuration.md)**.
+`spotter init` writes a working config; the full reference is in
+[docs/configuration.md](docs/configuration.md). Everything Spotter writes lands under `.spotter/`
+for review in git, and the scenario manifest is the thing to review: specs are derived from it.
 
 ## Documentation
 
 - [Why I built Spotter](docs/why-spotter.md) — design reasoning and trade-offs
-- [docs/configuration.md](docs/configuration.md) — full config reference
-- [ARCHITECTURE.md](ARCHITECTURE.md) — layer breakdown
-- [CONTRIBUTING.md](CONTRIBUTING.md) — development setup
-- [docs/releasing.md](docs/releasing.md) — publishing to npm
-
-## Licence
-
-[MIT](LICENSE)
+- [CHANGELOG.md](CHANGELOG.md) · [ARCHITECTURE.md](ARCHITECTURE.md) ·
+  [CONTRIBUTING.md](CONTRIBUTING.md) · [docs/releasing.md](docs/releasing.md) · [MIT licence](LICENSE)
